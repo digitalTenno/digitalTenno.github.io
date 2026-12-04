@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+        <title>Dependency injection in FastAPI - Radix</title>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        
+        
+        
+
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+            <link rel="stylesheet" href="../../assets/css/darcula-highlight.min.css">
+
+        <link rel="stylesheet" href="../../assets/css/bootstrap.min.css">
+        <link rel="stylesheet" href="../../assets/css/dracula-ui.min.css">
+        <link rel="stylesheet" href="../../assets/css/mkdocs.min.css">
+
+        
+            <link  rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico">
+        
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.5.0/highlight.min.js"></script>
+                <script>hljs.initHighlightingOnLoad();</script>
+
+</head>
+
+<body class="drac-bg-black-secondary drac-text-grey-ternary drac-text drac-scrollbar-purple">
+
+    <main class="d-flex">
+
+        <!-- block sidebar -->
+            <nav id="sidebar" class="sidebar drac-bg-black">
+    <div class="custom-menu">
+        <button type="button" id="sidebarCollapse" class="btn btn-primary">
+            <i class="fa fa-bars"></i>
+            <span class="sr-only">Menu</span>
+        </button>
+    </div>
+
+    <div class="p-4">
+        
+
+        <div class="drac-text-center">
+            
+                <span class="drac-text drac-line-height drac-text-white">Radix</span>
+            
+        </div>
+
+        <div class="drac-box flex-column">
+            <ul class="dot-ul">
+                <li><div class="dot-li drac-bg-cyan"></div></li>
+                <li><div class="dot-li drac-bg-green"></div></li>
+                <li><div class="dot-li drac-bg-orange"></div></li>
+                <li><div class="dot-li drac-bg-pink"></div></li>
+                <li><div class="dot-li drac-bg-purple"></div></li>
+                <li><div class="dot-li drac-bg-red"></div></li>
+                <li><div class="dot-li drac-bg-yellow"></div></li>
+            </ul>
+        </div>
+
+        <hr class="drac-divider" />
+
+        <!-- block menu -->
+        <ul class="mb-5 drac-list drac-list-none">
+            
+            <li class="drac-box">
+                <a href="../.."
+                    class="
+                    drac-anchor d-inline-flex align-items-center border-0 drac-text-purple--hover">
+                    Home
+                </a>
+            </li>
+            <li class="drac-box">
+                <a href="../.."
+                    class=" active 
+                    drac-anchor btn-toggle d-inline-flex align-items-center border-0 drac-text-purple--hover"
+                    data-bs-toggle="collapse" data-bs-target="#blog-collapse" aria-expanded="true">
+                    Blog
+                </a>
+                <div class="collapse show" id="blog-collapse">
+                    <ul class="mb-5 drac-list drac-list-none">
+                            
+    <li class="drac-box-ternary">
+        <a href="./"
+            class=" active 
+            drac-anchor d-inline-flex align-items-center border-0 drac-text-purple--hover">
+            Dependency injection in FastAPI
+        </a>
+    </li>
+                    </ul>
+                </div>
+            </li>
+        </ul>
+        <!-- endblock -->
+    </div>
+</nav>
+        <!-- endblock -->
+
+        <nav class="divider drac-bg-purple-cyan"></nav>
+
+        <div class="content">
+            <!-- block header -->
+                <header>
+    <nav class="navbar navbar-expand-xl drac-bg-purple">
+        <div class="container-fluid">
+            
+            <button class="navbar-toggler w-100 text-center" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsMenu"
+                aria-controls="navbarsMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse flex-column ml-auto" id="navbarsMenu">
+                <ul class="navbar-nav text-md-center">
+
+                    <!-- block preview -->
+                    <li class="nav-item">
+                            
+        <div class="container">
+            <div class="row row-preview">
+                <div class="col">
+                    <a href="../.."
+                        class="btn-preview drac-btn drac-btn-outline drac-text-white drac-text-cyan-green--hover">
+                        <i class="fa fa-arrow-left"></i> Previous
+                    </a>
+                </div>
+                <div class="col">
+                    <a 
+                        class="btn-preview drac-btn drac-text-white--hover disabled" style="padding-left: 3%;">
+                        Next <i class="fa fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+                    </li>
+                    <!--  endblock -->
+
+                    <!-- block search -->
+                    <li class="nav-item"><div role="search" class="search-box">
+	<form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+		<input type="text" name="q" class="drac-input drac-input-search drac-input-white drac-text-white drac-bg-black-secondary"
+		placeholder="Search docs" title="Type search term here" />
+	</form>
+</div>
+                    </li>
+                    <!--  endblock -->
+
+                    <!-- block source -->
+                    <li class="nav-item">
+                        
+                    </li>
+                    <!--  endblock -->
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+</header>
+            <!-- endblock -->
+
+            <!-- block content -->
+                <section class="p-md-5 section-content">
+    <article>
+        <p><h1 id="dependency-injection-in-fastapi">Dependency injection in FastAPI</h1>
+<p><em>December 4, 2026</em></p>
+<p>Imagine adding <code>GET /drafts</code> to a blog API. Editors can read unpublished titles. Subscribers can sign in, but drafts are off limits. The handler needs a database connection, and by the time it queries for titles, someone should already have checked who is asking.</p>
+<p>In FastAPI, a handler can declare those prerequisites in its signature or decorator. <code>Depends(get_db)</code> tells FastAPI to call <code>get_db</code> when a request arrives and supply its result. A dependency can declare prerequisites of its own. We'll use that to build a small, runnable drafts API.</p>
+<h2 id="give-the-connection-a-lifetime">Give the connection a lifetime</h2>
+<p>Start an <code>app.py</code> file with the following block. The example uses Python 3.10+ and its built-in SQLite driver.</p>
+<pre><code class="language-python">import hashlib
+import sqlite3
+from collections.abc import Iterator
+from contextlib import closing
+from typing import Annotated
+
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+app = FastAPI()
+
+
+def get_db() -&gt; Iterator[sqlite3.Connection]:
+    with closing(sqlite3.connect(&quot;blog.db&quot;, check_same_thread=False)) as db:
+        db.row_factory = sqlite3.Row
+        yield db
+
+
+Database = Annotated[sqlite3.Connection, Depends(get_db)]
+</code></pre>
+<p>Code before <code>yield</code> acquires the connection. FastAPI resumes the generator during cleanup, so the context manager closes the connection even if a later permission check raises an exception. SQLite's own connection context manager handles transactions, which is why this example uses <code>closing</code> explicitly. A write operation should commit its transaction before reporting success. <a href="https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/">FastAPI guide to dependencies with yield</a></p>
+<p>FastAPI can run synchronous dependencies and handlers on different worker threads during one request. The SQLite option permits that handoff. Each request still opens its own connection.</p>
+<h2 id="turn-a-credential-into-a-user">Turn a credential into a user</h2>
+<p>Append this block to <code>app.py</code>. The client sends an opaque, randomly generated API token in the <code>Authorization: Bearer …</code> header. <code>HTTPBearer</code> extracts the credential. Our dependency validates it by looking up its SHA-256 digest and checking that the account is active.</p>
+<pre><code class="language-python">bearer = HTTPBearer(auto_error=False)
+Credential = Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]
+
+
+def current_user(credential: Credential, db: Database) -&gt; sqlite3.Row:
+    if credential is not None:
+        digest = hashlib.sha256(credential.credentials.encode()).hexdigest()
+        user = db.execute(
+            &quot;SELECT username, role FROM users WHERE token_hash = ? AND active = 1&quot;,
+            (digest,),
+        ).fetchone()
+        if user is not None:
+            return user
+
+    raise HTTPException(
+        status_code=401,
+        detail=&quot;Valid bearer token required&quot;,
+        headers={&quot;WWW-Authenticate&quot;: &quot;Bearer&quot;},
+    )
+
+
+CurrentUser = Annotated[sqlite3.Row, Depends(current_user)]
+
+
+@app.get(&quot;/me&quot;)
+def me(user: CurrentUser):
+    return {&quot;username&quot;: user[&quot;username&quot;]}
+</code></pre>
+<p>The database stores only the digest of the high-entropy token. Disabling an account takes effect on its next request because <code>current_user</code> reads its current state. The same lookup supplies the role, so the client never gets to choose its permissions.</p>
+<h2 id="guard-the-drafts-route">Guard the drafts route</h2>
+<p>Append the final block. The guard consumes the authenticated user. The handler only needs the database, so the guard belongs in the route decorator.</p>
+<pre><code class="language-python">def require_editor(user: CurrentUser) -&gt; None:
+    if user[&quot;role&quot;] != &quot;editor&quot;:
+        raise HTTPException(status_code=403, detail=&quot;Editor access required&quot;)
+
+
+@app.get(&quot;/drafts&quot;, dependencies=[Depends(require_editor)])
+def list_drafts(db: Database):
+    rows = db.execute(&quot;SELECT title FROM drafts ORDER BY title&quot;)
+    return [row[&quot;title&quot;] for row in rows]
+</code></pre>
+<p>Follow a subscriber's request through the code. The token lookup succeeds, then <code>require_editor</code> raises <code>403</code>. The drafts query never runs. For an editor, FastAPI reaches the handler and supplies the same connection it used for authentication. By default, it reuses a dependency's result within a request. If a whole group of routes has this policy, attach <code>dependencies=[Depends(require_editor)]</code> to an <code>APIRouter</code>. <a href="https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/">FastAPI guide to sub-dependencies</a></p>
+<h2 id="try-all-three-outcomes">Try all three outcomes</h2>
+<p>In the same directory, save this as <code>seed.py</code>. It creates a local demo database and prints an editor token and a subscriber token. Rerunning it rotates both demo tokens.</p>
+<pre><code class="language-python">import hashlib
+import secrets
+import sqlite3
+
+with sqlite3.connect(&quot;blog.db&quot;) as db:
+    db.execute(
+        &quot;CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, &quot;
+        &quot;role TEXT NOT NULL, token_hash TEXT UNIQUE NOT NULL, active INTEGER NOT NULL)&quot;
+    )
+    db.execute(&quot;CREATE TABLE IF NOT EXISTS drafts (title TEXT PRIMARY KEY)&quot;)
+    db.execute(&quot;INSERT OR IGNORE INTO drafts VALUES (?)&quot;, (&quot;First draft&quot;,))
+    for role in (&quot;editor&quot;, &quot;subscriber&quot;):
+        token = secrets.token_urlsafe(32)
+        digest = hashlib.sha256(token.encode()).hexdigest()
+        db.execute(&quot;INSERT OR REPLACE INTO users VALUES (?, ?, ?, 1)&quot;, (role, role, digest))
+        print(f&quot;{role}: {token}&quot;)
+</code></pre>
+<p>From an activated virtual environment, run:</p>
+<pre><code class="language-sh">python -m pip install fastapi uvicorn
+python seed.py
+python -m uvicorn app:app
+</code></pre>
+<p>In another terminal, replace the placeholders with the printed tokens.</p>
+<pre><code class="language-sh">curl -i http://127.0.0.1:8000/drafts
+curl -i -H &quot;Authorization: Bearer &lt;subscriber-token&gt;&quot; http://127.0.0.1:8000/drafts
+curl -i -H &quot;Authorization: Bearer &lt;editor-token&gt;&quot; http://127.0.0.1:8000/drafts
+</code></pre>
+<p>Expect <code>401</code> with a bearer challenge, <code>403</code> for the signed-in subscriber, and <code>200</code> with <code>["First draft"]</code> for the editor. Try the subscriber token on <code>/me</code> as well. Its success there shows exactly which decision belongs to authentication and which belongs to the route guard.</p></p>
+    </article>
+</section>
+            <!-- endblock -->
+
+            <!-- block footer -->
+                
+                    <footer>
+    <div class="d-flex flex-sm-row justify-content-between py-2 border-top drac-text-black drac-bg-cyan-green">
+        <a href="https://github.com/dracula/mkdocs" target="_blank" style="padding-left: 1%;"
+            class="footer-text drac-anchor drac-text-black drac-text-purple--hover">
+            Made with Dracula Theme for MkDocs
+        </a>
+    </div>
+</footer>
+                
+            <!-- endblock -->
+        </div>
+
+    </main>
+
+        <script>var base_url = '../..';</script>
+        <script src="../../assets/js/jquery-3.3.1.slim.min.js"></script>
+        <script src="../../assets/js/bootstrap.bundle.min.js"></script>
+        <script src="../../assets/js/mkdocs.js"></script>
+			<script src="../../search/main.js" defer></script>
+
+</body>
+
+</html>
