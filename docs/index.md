@@ -1,16 +1,9 @@
-# Welcome to My Website
-
-This website is built using Markdown and GitHub Pages.
+# Welcome to Radix
 
 ## About
 
-I'm publishing my content directly from GitHub.
+Radix is my blog about building software and understanding how it works. I use practical examples to explore how APIs handle requests, how applications manage data, and why I choose one design over another.
 
 ## Latest post
 
-[Dependency injection in FastAPI](blog/fastapi-dependency-injection.md) follows a request to a blog's drafts endpoint, from opening a database connection to checking whether the reader is an editor.
-
-## Pages
-
-- [Getting Started](getting-started.md)
-- [Projects](projects.md)
+[Dependency injection in FastAPI](blog/fastapi-dependency-injection.md)
