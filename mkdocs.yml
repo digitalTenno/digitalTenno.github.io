@@ -1,10 +1,10 @@
-site_name: My Website
+site_name: Radix
 theme:
-  name: material
+  name: dracula
 
 nav:
   - Home: index.md
   - Blog:
       - Dependency injection in FastAPI: blog/fastapi-dependency-injection.md
-  - Getting Started: getting-started.md
-  - Projects: projects.md
+  # - Getting Started: getting-started.md
+  # - Projects: projects.md
