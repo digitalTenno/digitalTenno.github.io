@@ -4,5 +4,7 @@ theme:
 
 nav:
   - Home: index.md
+  - Blog:
+      - Dependency injection in FastAPI: blog/fastapi-dependency-injection.md
   - Getting Started: getting-started.md
   - Projects: projects.md
